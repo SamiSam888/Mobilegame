@@ -19,3 +19,12 @@ Open `index.html` on a desktop or serve the folder with `python3 -m http.server 
 - Progress saves locally on the current browser/device. Existing progressed saves retain heroes, gold, XP, and loot when upgrading from version 1; an old in-progress expedition returns to the world map.
 
 The map, terrain, and character sprites are drawn with original Canvas art. Test the game logic with `node tests/game.test.cjs`.
+
+## Hero chests and customization (v3)
+
+- Purchase an Adventurer's Chest from Shop using 75 in-game gold. No real-money purchases.
+- Each chest contains one undiscovered hero, never a duplicate. The shop displays the actual rarity chances based on which heroes remain.
+- Nine collectible adventurers each have different stat bonuses and a signature ability, kept even after changing class. Opened heroes join the active party automatically if a slot is available.
+- Unopened chests persist across reloads; all rewards and progress are stored locally.
+- Settings → Reset progress opens a confirmation to restart with Alden on the current device. Visiting the site with `?reset=1` also opens that confirmation. No other player's save is modified.
+- The Lanternwood visual redesign uses original 80×80 character art, higher-resolution map/battle terrain, handcrafted wooden UI, and local Eczar and DM Sans fonts. The fonts are provided under their SIL Open Font License in `fonts/`.
