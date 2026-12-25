@@ -308,7 +308,7 @@ function trainingClasses(){return Object.keys(CLASSES)}
 function save(){try{localStorage.setItem(SAVE,JSON.stringify(S));saveFailed=false}catch{saveFailed=true}}
 function heroBy(id){return S.heroes.find(h=>h.id===id)}
 function gear(h,slot){return h.equip[slot]||null}
-function stats(h){let c=CLASSES[h.cls],i=identity(h),tal=talentStats(h),l=h.lv-1,w=gear(h,'weapon'),a=gear(h,'armor'),t=gear(h,'charm');return {hp:c.hp+(i?.hp||0)+tal.hp+l*4+(a?.hp||0)+(t?.hp||0),atk:c.atk+(i?.atk||0)+tal.atk+l+(w?.atk||0)+(t?.atk||0),def:c.def+(i?.def||0)+tal.def+Math.floor(l/3)+(a?.def||0),skill:tal.skill,crit:tal.crit,guard:tal.guard,dice:6}}
+function stats(h){let c=CLASSES[h.cls],i=identity(h),tal=talentStats(h),l=h.lv-1,w=gear(h,'weapon'),a=gear(h,'armor'),t=gear(h,'charm');return {hp:c.hp+(i?.hp||0)+tal.hp+l*4+(w?.hp||0)+(a?.hp||0)+(t?.hp||0),atk:c.atk+(i?.atk||0)+tal.atk+l+(w?.atk||0)+(a?.atk||0)+(t?.atk||0),def:c.def+(i?.def||0)+tal.def+Math.floor(l/3)+(w?.def||0)+(a?.def||0)+(t?.def||0),skill:tal.skill,crit:tal.crit,guard:tal.guard,dice:6}}
 function xpNeed(h){return 20+12*(h.lv-1)}
 function gold(n){return '<span class="wallet"><i class="coin"></i>'+n+'</span>'}
 function pct(n,d){return clamp(n/d*100,0,100).toFixed(1)}
