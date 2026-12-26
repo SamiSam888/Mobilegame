@@ -28,3 +28,13 @@ The map, terrain, and character sprites are drawn with original Canvas art. Test
 - Unopened chests persist across reloads; all rewards and progress are stored locally.
 - Settings → Reset progress opens a confirmation to restart with Alden on the current device. Visiting the site with `?reset=1` also opens that confirmation. No other player's save is modified.
 - The Lanternwood visual redesign uses original 80×80 character art, higher-resolution map/battle terrain, handcrafted wooden UI, and local Eczar and DM Sans fonts. The fonts are provided under their SIL Open Font License in `fonts/`.
+
+## Ash & Iron combat update
+
+- Battle decisions now include Strike, signature abilities, a separate class technique, guard/counter and low-die Expose. Expose breaks barriers, improves the next hit and disrupts heavy attacks. Focus raises a selected die by 2 once per wave (additional charges from relics and class talents).
+- Enemies telegraph strikes, heavy attacks, warding, venom and piercing moves. Bosses use distinct patterns and can enrage in later regions; elite encounters provide extra gold and iron. The battlefield has casting, lunging sprites, projectiles, impact arcs, particle bursts, critical-hit and knockdown effects.
+- After each regular wave choose a campfire recovery or a run-specific relic. Relics remain active until the expedition ends. Veteran difficulty is unlocked per dungeon on normal completion, with tougher encounters and improved rewards.
+- Uncommon, Rare and Epic gear can roll combat traits. The Guild Forge uses gold and iron earned from waves/salvaging equipment. Each item can be forged up to three times, improving its stats and final trait.
+- Guild contracts offer repeatable tiers for kills, elite kills, guardian chests and forging. Healing tonics are available from the merchant for in-game gold.
+- Completed class talent branches provide starting shield, opening damage or shared Focus charges; mastery strengthens active skills. Each class has a technique separate from the hero's signature ability.
+- Existing saves retain their gear, heroes, levels, gold, campaign unlocks and current expeditions; the new fields are initialized on load.

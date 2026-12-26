@@ -57,3 +57,32 @@ assert.equal(run('S.campaign.flat().filter(x=>x.clears>0).length'),36);assert.eq
 console.log('PASS: all 36 dungeons, sequential gates, all 36 guardians, preview-matched rewards, region unlocks');
 run('S=newState();let heroGear=S.heroes[0],beforeGear=stats(heroGear),blade=dungeonLoot(0,0,ZONES[0].dungeons[0].loot[0],40);S.bag.push(blade);equipItem(blade.id,heroGear.id);if(stats(heroGear).def!==beforeGear.def+blade.def||stats(heroGear).atk!==beforeGear.atk+blade.atk)throw Error("Weapon bonuses not applied")');
 console.log('PASS: mixed-stat loot applies all listed equipment bonuses');
+
+// Tactical combat, defensive counters, low dice and distinct enemy intents.
+run('S=newState(); startRun(0); let fp=S.run.party[0];fp.die=2;S.run.selected=fp.id;render()');
+assert.ok(nodes.get('#app').innerHTML.includes('Expose'));run('focusDie()');assert.equal(run('fp.die'),4);assert.equal(run('S.run.focus'),0);run('focusDie()');assert.equal(run('fp.die'),4);
+run('S.run.enemies[0].hp=99;S.run.enemies[0].max=99;S.run.enemies[0].atk=5;S.run.enemies[0].intent="heavy";S.run.enemies[0].power=15;S.run.enemies[0].ward=7;fp.die=2;S.run.selected=fp.id;let beforeHp=fp.hp;perform("expose")');
+assert.equal(run('S.run.enemies[0].ward'),0);assert.ok(run('S.run.enemies[0].exposed>=3'));assert.ok(run('beforeHp-fp.hp<15'));
+run('fp.die=6;S.run.selected=fp.id;let beforeEnemy=S.run.enemies[0].hp;S.run.enemies[0].intent="strike";S.run.enemies[0].power=3;perform("guard")');
+assert.equal(run('beforeEnemy-S.run.enemies[0].hp'),2);
+run('fp.hp=10;fp.poison=2;fp.die=4;S.run.selected=fp.id;drinkPotion()');assert.equal(run('S.potions'),0);assert.ok(run('fp.hp>10&&fp.poison===0'));run('drinkPotion()');assert.equal(run('S.potions'),0);
+run('S.run.enemies[0].art="serpent";S.run.turn=2;newIntents()');assert.equal(run('S.run.enemies[0].intent'),'poison');
+run('S.run.enemies[0].art="golem";S.run.turn=1;newIntents()');assert.equal(run('S.run.enemies[0].intent'),'ward');
+run('S.run.wave=5;spawnWave();S.run.turn=2;newIntents()');assert.equal(run('S.run.enemies[0].intent'),'heavy');
+run('fp.die=5;S.run.selected=fp.id;perform("technique")');
+console.log('PASS: focus charges, expose, guard counter, healing tonic, enemy intents and class technique');
+
+// Choosing rewards and upgrading preserves all existing progression.
+run('S=newState();startRun(0);let rr=S.run;rr.party[0].hp=1;rr.phase="reward";rr.boonOffers=["rest","blade","lucky"];nextRoom("rest")');
+assert.ok(run('rr.party[0].hp>1'));assert.equal(run('rr.wave'),2);
+run('rr.phase="reward";rr.boonOffers=["blade","rest","lucky"];nextRoom("blade")');assert.ok(run('hasRelic("blade")'));
+run('rr.phase="reward";rr.boonOffers=["lucky","rest","cache"];nextRoom("lucky")');assert.equal(run('rr.focus'),2);
+let relicReload=setup(JSON.parse(storage['dicebound-save-v1']));assert.equal(relicReload.run('hasRelic("blade")'),true);assert.equal(relicReload.run('S.run.focus'),2);
+run('finishRun();S.gold=1000;S.materials=100;let fi=dungeonLoot(0,0,ZONES[0].dungeons[0].loot[0],100);S.bag.push(fi);let origAtk=fi.atk;let origRank=fi.rank;forgeItem(fi.id);forgeItem(fi.id);forgeItem(fi.id);forgeItem(fi.id)');
+assert.equal(run('fi.upgrade'),3);assert.equal(run('fi.atk-origAtk'),6);assert.equal(run('fi.rank-origRank'),1);assert.equal(run('S.records.forges'),3);
+run('let mat=S.materials;salvageItem(fi.id)');assert.ok(run('S.materials>mat&&!S.bag.includes(fi)'));
+run('let g=S.gold;claimContract("forges");claimContract("forges")');assert.equal(run('S.gold-g'),20);assert.equal(run('S.contracts.forges'),1);
+run('startRun(0,0,"hard")');assert.equal(run('S.run.mode'),'normal');run('finishRun();S.campaign[0][0].clears=1;startRun(0,0,"hard")');assert.equal(run('S.run.mode'),'hard');
+run('S.run.wave=3;spawnWave()');assert.ok(run('S.run.enemies.some(e=>e.elite)'));
+run('S.run.wave=5;spawnWave();S.run.reward={gold:0,xp:0,items:[]};S.run.phase="chest";openChest()');assert.equal(run('S.run.reward.items.length'),4);assert.equal(run('S.campaign[0][0].hardClears'),1);
+console.log('PASS: persistent relics, wave choices, forge cap, gear traits, salvage, tiered contracts, veteran gates, elites and veteran rewards');
